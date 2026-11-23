@@ -28,7 +28,8 @@ const Nav = () => {
 	}, []);
 
 	const onUpdateActiveLink = (value) => {
-		setActiveLink(value);
+    setActiveLink(value);
+    
 	};
 
 	return (
@@ -90,7 +91,7 @@ const Nav = () => {
               inline-block
               transition-transform transition-colors duration-500
               hover:scale-110
-              ${activeLink === "projects" ? (scrolled ? "text-white" : "text-[#1B6A50]") : ""}
+              ${activeLink === "projects" ? (scrolled ? "text-white" : "text-[#498C74]") : ""}
             `}
 					>
 						Projects

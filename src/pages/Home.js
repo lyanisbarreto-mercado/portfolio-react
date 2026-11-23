@@ -91,9 +91,9 @@ const Home = () => {
 						//cat means category
 						return (
 							<div key={index} tabIndex={0} className="pb-[80px]">
-								<p className="mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold">
+								<h3 className="mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold">
 									{cat.title}
-								</p>
+								</h3>
 								{cat.items.map((item, i) => {
 									return (
 										<motion.div
@@ -157,12 +157,12 @@ const Home = () => {
 					{AboutList.map((cat, index) => {
 						return (
 							<div className="pb-[80px]">
-								<p
+								<h3
 									className="about-links mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold"
 									key={index}
 								>
 									{cat.title}
-								</p>
+								</h3>
 								<ul className="grid grid-cols-2 gap-6 md:gap-8 md:grid-cols-3 lg:grid-cols-4">
 									{cat.items.map((item, i) => {
 										return (
@@ -210,9 +210,9 @@ const Home = () => {
 						//cat means category
 						return (
 							<div key={index}>
-								<p className="about-links mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold">
+								<h3 className="about-links mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold">
 									{cat.title}
-								</p>
+								</h3>
 
 								{cat.items.map((item, i) => {
 									return (
