@@ -30,7 +30,9 @@ const Home = () => {
 	const [active, setActive] = useState("");
 
 	return (
-		<div>
+		<>
+			<title>Lyanis Barreto — Portfolio Home Page</title>
+
 			<Hook />
 
 			<motion.div
@@ -262,7 +264,7 @@ const Home = () => {
 					})}
 				</section>
 			</motion.div>
-		</div>
+		</>
 	);
 };
 

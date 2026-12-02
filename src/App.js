@@ -6,6 +6,7 @@ import { motion } from "motion/react"
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import Casestudy from './pages/Casestudy';
 
 import Nav from './components/Nav';
 import Footer from './components/Footer';
@@ -21,6 +22,7 @@ function App() {
         <Route path="portfolio-react/" element={<Home />} />
         <Route path="portfolio-react/projects" element={<Projects />} />
         <Route path="portfolio-react/contact" element={<Contact />} />
+        <Route path="portfolio-react/projects/case-study/:id" element={<Casestudy />} />
 
       </Routes>
       
