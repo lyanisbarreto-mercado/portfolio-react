@@ -28,8 +28,7 @@ const Nav = () => {
 	}, []);
 
 	const onUpdateActiveLink = (value) => {
-    setActiveLink(value);
-    
+		setActiveLink(value);
 	};
 
 	return (
@@ -77,7 +76,8 @@ const Nav = () => {
 					onClick={() => setMenuOpen(!menuOpen)}
 					className="ml-auto z-50 md:hidden"
 					aria-controls="Menu"
-					aria-expanded="false"
+					aria-expanded={menuOpen}
+					aria-label="Menu"
 				>
 					{menuOpen ? <X size={32} /> : <List size={32} />}
 				</button>
