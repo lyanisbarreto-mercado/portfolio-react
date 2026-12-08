@@ -1,178 +1,258 @@
 /** @format */
 
-import React, { useState } from "react";
-import { useParams } from "react-router";
-import { motion } from "motion/react";
-import { XCircle } from "react-bootstrap-icons";
+import React, { useState, useEffect, useRef } from "react";
+import { useParams, Link } from "react-router-dom";
 
 import {
 	MDXEditor,
 	headingsPlugin,
 	listsPlugin,
-	quotePlugin,
+    quotePlugin,
+    imagePlugin,
 	thematicBreakPlugin,
 	markdownShortcutPlugin,
 	linkPlugin,
-	imagePlugin,
 	toolbarPlugin,
 	UndoRedo,
 	BoldItalicUnderlineToggles,
 	BlockTypeSelect,
 	CreateLink,
-	InsertImage,
 	ListsToggle,
 	InsertThematicBreak,
+    InsertImage,
 } from "@mdxeditor/editor";
 
 import "@mdxeditor/editor/style.css";
 
-import ProjectList from "../../lists/ProjectList";
+const API_URL = "http://localhost:5001";
 
-const ProjectDetailsAdmin = ({
-    name,
-    url,
-    image,
-	closeModal,
-}) => {
-	const [imageModal, setImageModal] = useState(false);
-	const [selectedImage, setSelectedImage] = useState(null);
+const ProjectDetailsAdmin = () => {
+	const { id } = useParams();
+	const editorRef = useRef(null);
 
-	const openImageModal = (data) => {
-		setSelectedImage(data);
-		setImageModal(true);
+	const [project, setProject] = useState(null);
+	const [loading, setLoading] = useState(true);
+	const [saving, setSaving] = useState(false);
+	const [error, setError] = useState("");
+	const [saveMessage, setSaveMessage] = useState("");
+
+	// Retrieve project from MongoDB
+	useEffect(() => {
+		const fetchProject = async () => {
+			try {
+				setLoading(true);
+				setError("");
+
+				const response = await fetch(
+					`${API_URL}/api/projects/${encodeURIComponent(id)}`,
+				);
+
+				if (!response.ok) {
+					throw new Error("Unable to retrieve project.");
+				}
+
+				const data = await response.json();
+				setProject(data);
+			} catch (error) {
+				console.error("Fetch project error:", error);
+				setError(error.message);
+			} finally {
+				setLoading(false);
+			}
+		};
+
+		if (id) {
+			fetchProject();
+		} else {
+			setError("No project ID was provided in the route.");
+			setLoading(false);
+		}
+	}, [id]);
+
+	// Save edited Markdown to MongoDB
+	const handleSave = async () => {
+		const updatedContent = editorRef.current?.getMarkdown();
+
+		if (updatedContent === undefined) return;
+
+		setSaving(true);
+		setError("");
+		setSaveMessage("");
+
+		try {
+			const response = await fetch(
+				`${API_URL}/api/projects/${encodeURIComponent(id)}`,
+				{
+					method: "PUT",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({
+						content: updatedContent,
+					}),
+				},
+			);
+
+			const data = await response.json();
+
+			if (!response.ok) {
+				throw new Error(data.message || "Unable to save project.");
+			}
+
+			setProject(data.project);
+			setSaveMessage("Changes saved successfully!");
+		} catch (error) {
+			console.error("Save error:", error);
+			setError(error.message);
+		} finally {
+			setSaving(false);
+		}
 	};
 
-	const closeImageModal = () => {
-		setImageModal(false);
-		setSelectedImage(null);
-    };
-    const { id } = useParams();
+	if (loading) {
+		return (
+			<main className="min-h-screen p-8">
+				<h2>Loading project...</h2>
+			</main>
+		);
+	}
 
-		const project = ProjectList.find((project) => project.title === id);
+	if (error && !project) {
+		return (
+			<main className="min-h-screen p-8">
+				<p className="text-red-600">{error}</p>
+			</main>
+		);
+	}
 
-	
-
-    const editorRef = useRef(null)
-    const [content, setContent] = useState(
-        project?.content || ""
-    );
-	
-    const [saving, setSaving] = useState(false);
-
-    	if (!project) {
-				return <h1>Project not found</h1>;
-        }
-    
-    //Save Content
-    const handleSave = async () => {
-        const updatedContent = editorRef.current?.getMarkdown();
-
-        setSaving(true);
-
-        try {
-            
-        }
-    }
+	if (!project) {
+		return (
+			<main className="min-h-screen p-8">
+				<h2>Project not found.</h2>
+			</main>
+		);
+	}
 
 	return (
-		<>
-			<motion.div
-				className="fixed inset-0 z-950 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-				initial={{ y: "100vh", opacity: 0 }}
-				animate={{ y: 0, opacity: 1 }}
-				transition={{
-					type: "spring",
-					stiffness: 120,
-					damping: 20,
-				}}
-			>
-				<div className="max-h-[82vh] w-full max-w-[1200px] overflow-y-auto rounded-3xl bg-white shadow-2xl z-[999]">
-					<div className="p-8">
-						{/* Header */}
-						<MDXEditor className="mb-6 flex items-center justify-between">
-							<h1 className="text-4xl font-bold">{name}</h1>
+		<main className="min-h-screen bg-gray-50 px-4 py-10 md:px-10">
+			<div className="mx-auto max-w-6xl">
+				{/* Page Header */}
+				<header className="mb-8">
+					<Link
+						to="/portfolio-react/admin"
+						className="mb-5 inline-block text-blue-700 hover:underline"
+					>
+						← Back to Admin Dashboard
+					</Link>
 
-							<button
-								onClick={closeModal}
-								className="transition hover:scale-110 hover:text-red-500"
-							>
-								<XCircle size={36} />
-							</button>
-						</MDXEditor>
+					<div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+						<div>
 
-						<hr className="mb-8" />
-						{/* Image */}
-						<img
-							src={image}
-							alt={name}
-							onClick={() => openImageModal(image)}
-							className="
-                w-full
-                max-h-[500px]
-                object-cover
-                cursor-pointer
-                rounded-2xl
-                shadow-lg
-                transition
-                duration-300
-                hover:scale-[1.02]
-                mb-5
-              "
-						/>
-						<article>
-							<MDXEditor
-								plugins={[
-									
-									headingsPlugin(),
-									listsPlugin(),
-									quotePlugin(),
-									thematicBreakPlugin(),
-									markdownShortcutPlugin(),
-								]}
-							></MDXEditor>
-						</article>
-						
+							<h1 className="text-3xl font-bold text-gray-900 md:text-4xl">
+								{project.name}
+							</h1>
+						</div>
 
-						<section className="mb-8">
-							<h2 className="mb-2 text-2xl font-bold">Where to View</h2>
+						<button
+							onClick={handleSave}
+							disabled={saving}
+							className="rounded-xl bg-blue-700 px-7 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:opacity-50"
+						>
+							{saving ? "Saving..." : "Save Changes"}
+						</button>
+					</div>
+				</header>
 
+				{/* Project Information */}
+				<section className="mb-8 rounded-2xl bg-white p-6 shadow-sm">
+					<h2 className="mb-4 text-xl font-bold">Project Information</h2>
+
+					<p className="mb-3 text-gray-600">
+						<strong>Project:</strong> {project.name}
+					</p>
+
+					<p className="mb-3 text-gray-600">
+						<strong>Summary:</strong> {project.summary}
+					</p>
+
+					{project.url && (
+						<p className="break-all text-gray-600">
+							<strong>Project URL:</strong>{" "}
 							<a
-								href={url}
+								href={project.url}
 								target="_blank"
 								rel="noreferrer"
-								className="break-all text-blue-700 underline hover:text-blue-900"
+								className="text-blue-700 underline"
 							>
-								{url}
+								{project.url}
 							</a>
-						</section>
-					</div>
-				</div>
-			</motion.div>
+						</p>
+					)}
+				</section>
 
-			{/* Fullscreen Image */}
-			{imageModal && (
-				<div
-					className="
-            fixed inset-0 z-[999]
-            flex items-center justify-center
-            bg-black/90
-            p-6
-          "
-					onClick={closeImageModal}
-				>
-					<img
-						src={selectedImage}
-						alt={name}
-						className="
-              max-h-full
-              max-w-full
-              rounded-xl
-              shadow-2xl
-            "
-					/>
-				</div>
-			)}
-		</>
+				{/* Markdown Editor */}
+				<section className="rounded-2xl bg-white p-4 shadow-sm md:p-8">
+					<div className="mb-5">
+						<h2 className="text-2xl font-bold">Case Study Content</h2>
+
+						<p className="mt-2 text-sm text-gray-500">
+							Use the toolbar to add headings, format text, create lists, and
+							insert links.
+						</p>
+					</div>
+
+					<article className="min-h-[600px] overflow-hidden rounded-xl border border-gray-300">
+						<MDXEditor
+							key={project.title}
+							ref={editorRef}
+							markdown={project.content || ""}
+							spellCheck={true}
+							contentEditableClassName="prose max-w-none min-h-[550px] p-6"
+							plugins={[
+								headingsPlugin(),
+								listsPlugin(),
+								quotePlugin(),
+								thematicBreakPlugin(),
+								markdownShortcutPlugin(),
+                                linkPlugin(),
+                                imagePlugin(),
+
+								toolbarPlugin({
+									toolbarContents: () => (
+										<>
+											<UndoRedo />
+											<BlockTypeSelect />
+											<BoldItalicUnderlineToggles />
+											<ListsToggle />
+											<CreateLink />
+                                            <InsertThematicBreak />
+                                            <InsertImage />
+										</>
+									),
+								}),
+							]}
+						/>
+					</article>
+
+					{/* Save Feedback */}
+					{saveMessage && (
+						<p className="mt-4 font-medium text-green-700">{saveMessage}</p>
+					)}
+
+					{error && <p className="mt-4 text-red-600">{error}</p>}
+
+					<div className="mt-6 flex justify-end">
+						<button
+							onClick={handleSave}
+							disabled={saving}
+							className="rounded-xl bg-blue-700 px-8 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:opacity-50"
+						>
+							{saving ? "Saving..." : "Save Case Study"}
+						</button>
+					</div>
+				</section>
+			</div>
+		</main>
 	);
 };
 

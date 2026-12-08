@@ -1,8 +1,10 @@
+/** @format */
+
 import React from "react";
 import { motion } from "motion/react";
 
-const ProjectPreview = ({ name, summary, url, image }) => {
-  return (
+const ProjectPreview = ({ name, summary, url, image, onOpen }) => {
+	return (
 		<motion.div
 			whileHover={{ scale: 1.015 }}
 			transition={{ duration: 0.3 }}
@@ -10,64 +12,52 @@ const ProjectPreview = ({ name, summary, url, image }) => {
 		>
 			<div
 				className="
-          flex h-[570px] max-w-[500px] flex-col
-          overflow-hidden rounded-2xl
-          bg-[#fcfffd]
-          shadow-lg
-        "
+                flex h-[570px] max-w-[500px] flex-col
+                overflow-hidden rounded-2xl
+                bg-[#fcfffd] shadow-lg
+            "
 			>
 				{/* Project Image */}
 				<img src={image} alt={name} className="h-64 w-full object-cover" />
 
 				{/* Project Content */}
 				<div className="flex flex-1 flex-col p-6">
-					<h1 className="mb-3 text-[24px] md:text-[30px] font-bold">{name}</h1>
+					<h1 className="mb-3 text-[24px] font-bold md:text-[30px]">{name}</h1>
 
-					<p className="mb-6 flex-1 text-[16px] text-[18px] leading-[28px]">
-						{summary}
-					</p>
+					<p className="mb-6 flex-1 text-[16px] leading-[28px]">{summary}</p>
 
-					<div className="flex md:flex-row justify-between">
-						<p
+					<div className="flex justify-between">
+						<button
+							type="button"
+							onClick={onOpen}
 							className="
-                mt-auto
-                w-fit
-                rounded-lg
-                bg-white/25
-                px-4
-                py-2
-                text-[16px]
-                md:text-[18px]
-                font-semibold
-                transition
-                duration-300
-                hover:bg-white/40
-              "
+                                mt-auto w-fit rounded-lg
+                                bg-white/25 px-4 py-2
+                                text-[16px] font-semibold
+                                transition duration-300
+                                hover:bg-white/40
+                            "
 						>
 							Full Description
-						</p>
+						</button>
 
-						<a
-							href={url}
-							target="_blank"
-							rel="noreferrer"
-							className="
-                mt-auto
-                w-fit
-                rounded-lg
-                bg-white/25
-                px-4
-                py-2
-                text-[16px]
-                md:text-[18px]
-                font-semibold
-                transition
-                duration-300
-                hover:bg-white/40
-              "
-						>
-							View Project →
-						</a>
+						{url && (
+							<a
+								href={url}
+								target="_blank"
+								rel="noreferrer"
+								onClick={(event) => event.stopPropagation()}
+								className="
+                                    mt-auto w-fit rounded-lg
+                                    bg-white/25 px-4 py-2
+                                    text-[16px] font-semibold
+                                    transition duration-300
+                                    hover:bg-white/40
+                                "
+							>
+								View Project →
+							</a>
+						)}
 					</div>
 				</div>
 			</div>
