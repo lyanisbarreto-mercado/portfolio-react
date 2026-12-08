@@ -13,6 +13,29 @@ import EducationCloud from "../components/clouds/education_cloud.png";
 import Hook from "../components/Hook";
 
 const Home = () => {
+	const [result, setResult] = useState("");
+
+	// Web3Forms
+	const onSubmit = async (event) => {
+		event.preventDefault();
+
+		const formData = new FormData(event.target);
+
+		formData.append("access_key", "a3c15306-43fb-42cf-93b8-497eaf9c3135");
+
+		const response = await fetch("https://api.web3forms.com/submit", {
+			method: "POST",
+			body: formData,
+		});
+
+		const data = await response.json();
+
+		setResult(
+			data.success
+				? "Message Processed. Thank you for reaching out, and I will get back to you as soon as possible!"
+				: "Error, please try again.",
+		);
+	};
 	/* var aboutLinks = document.getElementsByClassName('about-links');
     var aboutDes = document.getElementsByClassName('about-des');
     
@@ -262,6 +285,94 @@ const Home = () => {
 							</div>
 						);
 					})}
+				</section>
+
+				<section>
+					{/* Contact Form */}
+
+					<div className="mt-12 w-full mt-[200px]">
+						<h3 className="mb-6 text-[30px] md:text-[40px] font-bold text-center">
+							Send me a message!
+						</h3>
+
+						<form
+							onSubmit={onSubmit}
+							className="flex flex-col items-center gap-4 md:flex-row md:flex-wrap md:items-center justify-center"
+						>
+							<input
+								type="text"
+								name="Name"
+								placeholder="Your Name"
+								required
+								className="
+									w-full
+									md:w-1/2
+									max-w-[400px]
+									rounded-2xl
+									bg-white
+									p-4
+									text-[16px]
+									outline-none
+								"
+							/>
+
+							<input
+								type="email"
+								name="Email"
+								placeholder="Your Email"
+								required
+								className="
+									w-full
+									md:w-1/2
+									max-w-[400px]
+									rounded-2xl
+									bg-white
+									p-4
+									text-[16px]
+									outline-none
+								"
+							/>
+
+							<textarea
+								name="Message"
+								rows="6"
+								placeholder="Your Message"
+								required
+								className="
+									w-full
+									md:w-full
+									max-w-[400px]
+									md:max-w-[1000px]
+									rounded-2xl
+									bg-white
+									p-4
+									text-[16px]
+									outline-none
+								"
+							/>
+
+							<button
+								type="submit"
+								className="
+								w-full
+								md:w-1/2
+								mt-[20px]
+								mb-[60px]
+								rounded-2xl
+								bg-[darkseagreen]
+								px-6
+								py-2
+								text-[18px]
+								transition
+								hover:bg-[rgb(190,233,190)]
+							"
+							>
+								Submit
+							</button>
+						</form>
+
+						{result && <p className="mt-6 text-center text-[16px]">{result}</p>}
+					</div>
 				</section>
 			</motion.div>
 		</>

@@ -8,6 +8,8 @@ import Projects from './pages/Projects';
 import Contact from './pages/Contact';
 import Casestudy from './pages/Casestudy';
 
+import ProjectDetailsAdmin from './components/admin/ProjectDetailsAdmin';
+
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import ProjectDetails from './components/ProjectDetails';
@@ -24,6 +26,7 @@ function App() {
         <Route path="portfolio-react/contact" element={<Contact />} />
         <Route path="portfolio-react/projects/case-study/:id" element={<Casestudy />} />
 
+        <Route path='portfolio-react/admin/projects/:id' element={<ProjectDetailsAdmin />} />
       </Routes>
       
       <Footer />

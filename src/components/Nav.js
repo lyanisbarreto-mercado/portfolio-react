@@ -89,9 +89,10 @@ const Nav = () => {
               ml-5 px-3 py-1.5
               text-lg md:text-xl
               inline-block
+			  border-b-2
               transition-transform transition-colors duration-500
               hover:scale-110
-              ${activeLink === "projects" ? (scrolled ? "text-white" : "text-[#498C74]") : ""}
+              ${activeLink === "projects" ? (scrolled ? "text-white  border-white" : "text-[#498C74] border-[#498C74]") : "border-hidden"}
             `}
 					>
 						Projects
@@ -103,10 +104,11 @@ const Nav = () => {
 						className={`
               ml-5 px-3 py-1.5
               text-lg md:text-xl
+			  border-b-2
               inline-block
               transition-transform duration-500
               hover:scale-110
-               ${activeLink === "contact" ? (scrolled ? "text-white" : "text-[#1B6A50]") : ""}
+                ${activeLink === "contact" ? (scrolled ? "text-white  border-white" : "text-[#498C74] border-[#498C74]") : "border-hidden"}
             `}
 					>
 						Want to Connect?
@@ -122,7 +124,7 @@ const Nav = () => {
 							onUpdateActiveLink("projects");
 							setMenuOpen(false);
 						}}
-						className="block px-6 py-4 text-[18px] font-semibold hover:bg-white/20"
+						className="block px-4 py-4 text-[18px] font-semibold hover:bg-white/20"
 					>
 						Projects
 					</Link>
