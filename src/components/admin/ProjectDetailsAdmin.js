@@ -7,8 +7,8 @@ import {
 	MDXEditor,
 	headingsPlugin,
 	listsPlugin,
-    quotePlugin,
-    imagePlugin,
+	quotePlugin,
+	imagePlugin,
 	thematicBreakPlugin,
 	markdownShortcutPlugin,
 	linkPlugin,
@@ -19,7 +19,7 @@ import {
 	CreateLink,
 	ListsToggle,
 	InsertThematicBreak,
-    InsertImage,
+	InsertImage,
 } from "@mdxeditor/editor";
 
 import "@mdxeditor/editor/style.css";
@@ -133,6 +133,25 @@ const ProjectDetailsAdmin = () => {
 		);
 	}
 
+	const imageUploadHandler = async (image) => {
+		const formData = new FormData();
+
+		formData.append("image", image);
+
+		const response = await fetch(`${API_URL}/api/uploads`, {
+			method: "POST",
+			body: formData,
+		});
+
+		if (!response.ok) {
+			throw new Error("Image upload failed.");
+		}
+
+		const data = await response.json();
+
+		return data.url;
+	};
+
 	return (
 		<main className="min-h-screen bg-gray-50 px-4 py-10 md:px-10">
 			<div className="mx-auto max-w-6xl">
@@ -147,7 +166,6 @@ const ProjectDetailsAdmin = () => {
 
 					<div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 						<div>
-
 							<h1 className="text-3xl font-bold text-gray-900 md:text-4xl">
 								{project.name}
 							</h1>
@@ -214,8 +232,10 @@ const ProjectDetailsAdmin = () => {
 								quotePlugin(),
 								thematicBreakPlugin(),
 								markdownShortcutPlugin(),
-                                linkPlugin(),
-                                imagePlugin(),
+								linkPlugin(),
+								imagePlugin({
+									imageUploadHandler,
+								}),
 
 								toolbarPlugin({
 									toolbarContents: () => (
@@ -225,8 +245,8 @@ const ProjectDetailsAdmin = () => {
 											<BoldItalicUnderlineToggles />
 											<ListsToggle />
 											<CreateLink />
-                                            <InsertThematicBreak />
-                                            <InsertImage />
+											<InsertThematicBreak />
+											<InsertImage />
 										</>
 									),
 								}),

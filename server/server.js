@@ -26,6 +26,17 @@ app.get("/", (req, res) => {
 // Project Routes
 app.use("/api/projects", projectRoutes);
 
+//Upload Routes
+const path = require("path");
+const uploadRoutes = require("./routes/uploadRoutes");
+
+app.use(
+    "/uploads",
+    express.static(path.join(__dirname, "../public/uploads"))
+);
+
+app.use("/api/uploads", uploadRoutes);
+
 // Connect to MongoDB and start server
 const startServer = async () => {
 	try {
