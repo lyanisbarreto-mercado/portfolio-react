@@ -30,6 +30,7 @@ const ProjectDetailsAdmin = () => {
 	const { id } = useParams();
 	const titleEditorRef = useRef(null);
 	const nameEditorRef = useRef(null);
+	const imageEditorRef = useRef(null);
 	const summaryEditorRef = useRef(null);
 	const contentEditorRef = useRef(null);
 	const linkEditorRef = useRef(null);
@@ -78,6 +79,7 @@ const ProjectDetailsAdmin = () => {
 	const handleSave = async () => {
 		const updatedTitle = titleEditorRef.current?.getMarkdown();
 		const updatedName = nameEditorRef.current?.getMarkdown();
+		const updatedImage = imageEditorRef.current?.getMarkdown();
 		const updatedSummary = summaryEditorRef.current?.getMarkdown();
 		const updatedLink = linkEditorRef.current?.getMarkdown();
 		const updatedContent = contentEditorRef.current?.getMarkdown();
@@ -85,6 +87,7 @@ const ProjectDetailsAdmin = () => {
 		if (
 			updatedTitle === undefined ||
 			updatedName === undefined ||
+			updatedImage === undefined ||
 			updatedSummary === undefined ||
 			updatedLink === undefined ||
 			updatedContent === undefined
@@ -258,7 +261,6 @@ const ProjectDetailsAdmin = () => {
 						/>
 					</p>
 
-					
 					<p className="mb-3 text-gray-600">
 						<strong>Summary:</strong>
 						<MDXEditor
