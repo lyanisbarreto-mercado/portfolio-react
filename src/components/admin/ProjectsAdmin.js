@@ -14,6 +14,17 @@ const ProjectAdmin = () => {
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 
+
+	const [newProject, setNewProject] = useState({
+		title: "",
+		name: "",
+		summary: "",
+		image: "",
+		url: "",
+	})
+	const [createError, setCreateError] = useState("");
+	const [creating, setCreating] = useState(false);
+
 	// Retrieve all projects from MongoDB
 	useEffect(() => {
 		const fetchProjects = async () => {
@@ -61,9 +72,10 @@ const ProjectAdmin = () => {
 
 			<div className="mb-8">
 				<h1 className="text-4xl font-bold">Manage Projects</h1>
-				<h2 className="mt-2 text-gray-600">
-					Admin Page — Editable Projects
-				</h2>
+				<h2 className="mt-2 text-gray-600">Admin Page — Editable Projects</h2>
+				<button className="rounded-xl bg-blue-700 px-8 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:opacity-50">
+					Create New Project
+				</button>
 			</div>
 
 			<div className="grid gap-10 md:grid-cols-3">

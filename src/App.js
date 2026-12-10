@@ -11,6 +11,7 @@ import Casestudy from "./pages/Casestudy";
 
 import ProjectAdmin from "./components/admin/ProjectsAdmin";
 import ProjectDetailsAdmin from "./components/admin/ProjectDetailsAdmin";
+import CreateNewProject from "./components/admin/CreateNewProject";
 
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -30,14 +31,23 @@ function App() {
 						element={<Casestudy />}
 					/>
 
-          {/*Admin Pages*/}
-          <Route 
-            path="portfolio-react/admin"
-            element={<ProjectAdmin />}
-          />
+					{/*Admin Pages*/}
+					<Route path="portfolio-react/admin" element={<ProjectAdmin />} />
 					<Route
 						path="portfolio-react/admin/projects/:id"
 						element={<ProjectDetailsAdmin />}
+					/>
+					<Route
+						path="portfolio-react/admin/projects/new"
+						element={<CreateNewProject />}
+					/>
+					<Route
+						path="portfolio-react/admin/projects/:id"
+						element={<ProjectDetailsAdmin />}
+					/>
+					<Route
+						path="portfolio-react/admin/projects/new"
+						element={<CreateNewProject />}
 					/>
 				</Routes>
 

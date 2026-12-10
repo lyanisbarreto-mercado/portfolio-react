@@ -28,7 +28,11 @@ const API_URL = "http://localhost:5001";
 
 const ProjectDetailsAdmin = () => {
 	const { id } = useParams();
-	const editorRef = useRef(null);
+	const titleEditorRef = useRef(null);
+	const nameEditorRef = useRef(null);
+	const summaryEditorRef = useRef(null);
+	const contentEditorRef = useRef(null);
+	const linkEditorRef = useRef(null);
 
 	const [project, setProject] = useState(null);
 	const [loading, setLoading] = useState(true);
@@ -70,10 +74,24 @@ const ProjectDetailsAdmin = () => {
 	}, [id]);
 
 	// Save edited Markdown to MongoDB
-	const handleSave = async () => {
-		const updatedContent = editorRef.current?.getMarkdown();
 
-		if (updatedContent === undefined) return;
+	const handleSave = async () => {
+		const updatedTitle = titleEditorRef.current?.getMarkdown();
+		const updatedName = nameEditorRef.current?.getMarkdown();
+		const updatedSummary = summaryEditorRef.current?.getMarkdown();
+		const updatedLink = linkEditorRef.current?.getMarkdown();
+		const updatedContent = contentEditorRef.current?.getMarkdown();
+
+		if (
+			updatedTitle === undefined ||
+			updatedName === undefined ||
+			updatedSummary === undefined ||
+			updatedLink === undefined ||
+			updatedContent === undefined
+		) {
+			setError("Unable to retrieve editor content.");
+			return;
+		}
 
 		setSaving(true);
 		setError("");
@@ -88,6 +106,7 @@ const ProjectDetailsAdmin = () => {
 						"Content-Type": "application/json",
 					},
 					body: JSON.stringify({
+						summary: updatedSummary,
 						content: updatedContent,
 					}),
 				},
@@ -100,7 +119,7 @@ const ProjectDetailsAdmin = () => {
 			}
 
 			setProject(data.project);
-			setSaveMessage("Changes saved successfully!");
+			setSaveMessage("Project content saved successfully!");
 		} catch (error) {
 			console.error("Save error:", error);
 			setError(error.message);
@@ -186,11 +205,88 @@ const ProjectDetailsAdmin = () => {
 					<h2 className="mb-4 text-xl font-bold">Project Information</h2>
 
 					<p className="mb-3 text-gray-600">
-						<strong>Project:</strong> {project.name}
+						<strong>Project:</strong>
+						<MDXEditor
+							key={project.name}
+							ref={nameEditorRef}
+							markdown={project.name || ""}
+							spellCheck={true}
+							contentEditableClassName="prose max-w-none min-h-[50px] p-6 border-grey border-[2px]"
+							plugins={[
+								headingsPlugin(),
+								quotePlugin(),
+								thematicBreakPlugin(),
+								markdownShortcutPlugin(),
+
+								toolbarPlugin({
+									toolbarContents: () => (
+										<>
+											<UndoRedo />
+											<BlockTypeSelect />
+											<BoldItalicUnderlineToggles />
+										</>
+									),
+								}),
+							]}
+						/>
 					</p>
 
 					<p className="mb-3 text-gray-600">
-						<strong>Summary:</strong> {project.summary}
+						<strong>Title:</strong>
+						<MDXEditor
+							key={project.title}
+							ref={titleEditorRef}
+							markdown={project.title || ""}
+							spellCheck={true}
+							contentEditableClassName="prose max-w-none min-h-[50px] p-6 border-grey border-[2px]"
+							plugins={[
+								headingsPlugin(),
+								quotePlugin(),
+								thematicBreakPlugin(),
+								markdownShortcutPlugin(),
+
+								toolbarPlugin({
+									toolbarContents: () => (
+										<>
+											<UndoRedo />
+											<BlockTypeSelect />
+											<BoldItalicUnderlineToggles />
+										</>
+									),
+								}),
+							]}
+						/>
+					</p>
+
+					
+					<p className="mb-3 text-gray-600">
+						<strong>Summary:</strong>
+						<MDXEditor
+							key={project.summary}
+							ref={summaryEditorRef}
+							markdown={project.summary || ""}
+							spellCheck={true}
+							contentEditableClassName="prose max-w-none min-h-[150px] p-6 border-grey border-[2px]"
+							plugins={[
+								listsPlugin(),
+								quotePlugin(),
+								thematicBreakPlugin(),
+								markdownShortcutPlugin(),
+
+								toolbarPlugin({
+									toolbarContents: () => (
+										<>
+											<UndoRedo />
+											<BlockTypeSelect />
+											<BoldItalicUnderlineToggles />
+											<ListsToggle />
+											<CreateLink />
+											<InsertThematicBreak />
+										</>
+									),
+								}),
+							]}
+						/>
 					</p>
 
 					{project.url && (
@@ -202,7 +298,30 @@ const ProjectDetailsAdmin = () => {
 								rel="noreferrer"
 								className="text-blue-700 underline"
 							>
-								{project.url}
+								<MDXEditor
+									key={project.url}
+									ref={linkEditorRef}
+									markdown={project.url || ""}
+									spellCheck={true}
+									contentEditableClassName="prose max-w-none min-h-[50px] p-6 border-grey border-[2px]"
+									plugins={[
+										headingsPlugin(),
+										quotePlugin(),
+										thematicBreakPlugin(),
+										markdownShortcutPlugin(),
+
+										toolbarPlugin({
+											toolbarContents: () => (
+												<>
+													<UndoRedo />
+													<BlockTypeSelect />
+													<BoldItalicUnderlineToggles />
+													<CreateLink />
+												</>
+											),
+										}),
+									]}
+								/>
 							</a>
 						</p>
 					)}
@@ -222,7 +341,7 @@ const ProjectDetailsAdmin = () => {
 					<article className="min-h-[600px] overflow-hidden rounded-xl border border-gray-300">
 						<MDXEditor
 							key={project.title}
-							ref={editorRef}
+							ref={contentEditorRef}
 							markdown={project.content || ""}
 							spellCheck={true}
 							contentEditableClassName="prose max-w-none min-h-[550px] p-6"

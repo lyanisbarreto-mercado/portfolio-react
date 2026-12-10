@@ -37,6 +37,8 @@ app.use(
 
 app.use("/api/uploads", uploadRoutes);
 
+
+
 // Connect to MongoDB and start server
 const startServer = async () => {
 	try {

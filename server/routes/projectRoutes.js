@@ -77,4 +77,43 @@ router.put("/:id", async (req, res) => {
 
 });
 
+//Create New Project
+
+router.post("/", async (req, res) => {
+  try {
+    const { title, name, summary = "", image = "", url = "" } = req.body;
+
+    if (!title?.trim() || !name?.trim()) {
+      return res.status(400).json({
+        message: "Project title and name are required.",
+      });
+    }
+
+    const newProject = await Project.create({
+      title: title.trim(),
+      name: name.trim(),
+      summary,
+      image,
+      url,
+      content: "",
+    });
+
+    res.status(201).json({
+      message: "Project created successfully!",
+      project: newProject,
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "A project with that title already exists.",
+      });
+    }
+
+    res.status(500).json({
+      message: "Unable to create project.",
+      error: error.message,
+    });
+  }
+});
+
 module.exports = router
