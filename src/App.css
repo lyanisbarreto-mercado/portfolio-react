@@ -210,3 +210,12 @@ hr {
 
 	animation: zoomIn 0.4s ease;
 }
+
+
+/* --- Form Input Focus ---*/
+.form-focus:focus {
+	border: solid;
+	border-color: #1876d0;
+	border-radius: 15px;
+
+}

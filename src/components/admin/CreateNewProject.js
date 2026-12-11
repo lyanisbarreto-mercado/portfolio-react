@@ -25,6 +25,7 @@ const CreateNewProject = () => {
 		})
 		const [error, setError] = useState("");
 	const [creating, setCreating] = useState(false);
+	const [selectedImage, setSelectedImage] = useState(null)
 	
 	const handleChange = (e) => {
 		const { name, value } = e.target;
@@ -42,26 +43,53 @@ const CreateNewProject = () => {
 		setError("");
 
 		try {
+			let imageUrl = project.image;
+
+			// 1. Upload the selected image first
+			if (selectedImage) {
+				const formData = new FormData();
+				formData.append("image", selectedImage);
+
+				const uploadResponse = await fetch(`${API_URL}/api/uploads`, {
+					method: "POST",
+					body: formData,
+				});
+
+				const uploadData = await uploadResponse.json();
+
+				if (!uploadResponse.ok) {
+					throw new Error(uploadData.message || "Image upload failed.");
+				}
+
+				imageUrl = uploadData.url;
+			}
+
+			// 2. Save the project and its image URL to MongoDB
 			const response = await fetch(`${API_URL}/api/projects`, {
 				method: "POST",
 				headers: {
-					"Content-Type": "application/json"
+					"Content-Type": "application/json",
 				},
-				body: JSON.stringify(project),
+				body: JSON.stringify({
+					...project,
+					image: imageUrl,
+				}),
 			});
 
 			const data = await response.json();
 
 			if (!response.ok) {
-				throw new Error(data.message || "Unable to create Project")
+				throw new Error(data.message || "Unable to create project.");
 			}
 
+			// 3. Redirect to the project editor
 			navigate(
-				`/portfolio-react/admin/projects/${encodeURIComponent(data.project.title)}`
+				`/portfolio-react/admin/projects/${encodeURIComponent(
+					data.project.title,
+				)}`,
 			);
-			
-		} catch (err) {
-			setError(err.message);
+		} catch (error) {
+			setError(error.message);
 		} finally {
 			setCreating(false);
 		}
@@ -105,8 +133,6 @@ const CreateNewProject = () => {
 								New Project
 							</h1>
 						</div>
-
-						
 					</div>
 				</header>
 
@@ -150,11 +176,20 @@ const CreateNewProject = () => {
 							<label className="mb-3 text-gray-600">Project Image</label>
 							<input
 								name="image"
+								type="file"
+								accept="image/*"
 								value={project.image}
-								onChange={handleChange}
+								onChange={(e) => {
+									setSelectedImage(e.target.files[0] || null);
+								}}
 								placeholder="Image path or URL"
 								required
 							/>
+							{selectedImage && (
+								<p className="mt-2 text-sm text-gray-500">
+									Selected: {selectedImage.name}
+								</p>
+							)}
 						</div>
 
 						<div>
@@ -172,11 +207,12 @@ const CreateNewProject = () => {
 						<button
 							type="submit"
 							disabled={creating}
-							className="rounded-lg bg-blue-600 px-5 py-3 text-white disabled:opacity-50">{creating ? "Creating..." : "Create Project"} </button>
+							className="rounded-lg bg-blue-600 px-5 py-3 text-white disabled:opacity-50"
+						>
+							{creating ? "Creating..." : "Create Project"}{" "}
+						</button>
 					</form>
-
 				</section>
-					
 			</div>
 		</main>
 	);

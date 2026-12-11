@@ -1,3 +1,13 @@
+import HTMLIcon from "../images/skills/html.png";
+import CSSIcon from "../images/skills/css.png";
+import JSIcon from "../images/skills/java-script.png";
+import ReactIcon from "../images/skills/react.png";
+import GithubIcon from "../images/skills/github.webp";
+
+
+import { Javascript, FiletypePhp } from "react-bootstrap-icons";
+
+
 const AboutList = [
     
     {
@@ -9,9 +19,17 @@ const AboutList = [
             `React`,
             `GitHub`,
             `PHP`
+        ],
+        images: [
+            HTMLIcon,
+            CSSIcon,
+            Javascript,
+            ReactIcon,
+            GithubIcon,
+            FiletypePhp
         ]
     },
-    {
+    /*{
         title: `Soft Skills`,
         items: [
             `Communication`,
@@ -20,7 +38,7 @@ const AboutList = [
             `Adaptability`,
             `Learner`
         ]
-    },
+    }, */
 ]
 
 export default AboutList;

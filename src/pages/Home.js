@@ -1,6 +1,6 @@
 /** @format */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { easeIn, motion } from "motion/react";
 
 import AboutList from "../lists/AboutList";
@@ -12,8 +12,66 @@ import SmallCloud from "../components/clouds/small_cloud.png";
 import EducationCloud from "../components/clouds/education_cloud.png";
 import Hook from "../components/Hook";
 
+
+import ProjectPreview from "../components/ProjectPreview";
+import { useNavigate } from "react-router";
+
+const API_URL = "http://localhost:5001";
+
 const Home = () => {
 	const [result, setResult] = useState("");
+
+	const navigate = useNavigate;
+
+	const [projects, setProjects] = useState([]);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState("");
+	const [active, setActive] = useState("");
+
+	// Retrieve all projects from MongoDB
+	useEffect(() => {
+		const fetchProjects = async () => {
+			try {
+				const response = await fetch(`${API_URL}/api/projects`);
+
+				if (!response.ok) {
+					throw new Error("Unable to retrieve projects.");
+				}
+
+				const data = await response.json();
+
+				setProjects(data);
+			} catch (error) {
+				console.error("Projects fetch error:", error);
+				setError(error.message);
+			} finally {
+				setLoading(false);
+			}
+		};
+
+		fetchProjects();
+	}, []);
+
+	// Loading state
+	if (loading) {
+		return (
+			<div className="page p-8 text-center">
+				<h2 className="text-2xl font-semibold">Loading projects...</h2>
+			</div>
+		);
+	}
+
+	// Error state
+	if (error) {
+		return (
+			<div className="page p-8 text-center">
+				<p className="text-red-600">{error}</p>
+			</div>
+		);
+	}
+
+
+	
 
 	// Web3Forms
 	const onSubmit = async (event) => {
@@ -50,7 +108,7 @@ const Home = () => {
         document.getElementById(tabname).classList.add("active-des");
     }*/
 
-	const [active, setActive] = useState("");
+	
 
 	return (
 		<>
@@ -179,56 +237,69 @@ const Home = () => {
 						);
 					})}
 
-					{AboutList.map((cat, index) => {
-						return (
-							<div className="pb-[80px]">
-								<h3
-									className="about-links mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold"
-									key={index}
-								>
-									{cat.title}
-								</h3>
-								<ul className="grid grid-cols-2 gap-6 md:gap-8 md:grid-cols-3 lg:grid-cols-4">
-									{cat.items.map((item, i) => {
-										return (
+					{AboutList.map((cat, index) => (
+						<div key={cat.title || index} className="pb-[80px]">
+							<h3 className="about-links">{cat.title}</h3>
+
+							<ul className="grid grid-cols-2 gap-6 md:grid-cols-3 ">
+								{cat.items.map((item, i) => {
+									const SkillVisual = cat.images?.[i];
+
+									return (
+										<li key={`${cat.title}-${item}`} tabIndex={0}>
 											<motion.div
-												whileHover={{ rotate: -5 }}
-												whileFocus={{ rotate: -5 }}
-												transition={{
-													duration: 0.5,
-													ease: "easeInOut",
-												}}
+												whileHover={{ scale: 1.05 }}
+												className="rounded-2xl"
 											>
-												<li
-													tabIndex={0}
-													key={i}
-													className="
-                                                  flex
-                                                  h-36
-                                                  w-52
-                                                  items-center
-                                                  justify-center
-                                                  bg-contain
-                                                  bg-center
-                                                  bg-no-repeat
-                                                  text-center
-                                                  text-xl
-                                                  font-bold
-                                                  drop-shadow-lg
-                                              "
-													style={{
-														backgroundImage: `url(${SmallCloud})`,
-													}}
-												>
-													{item}
-												</li>
+												<div className="flex flex-col items-center justify-center rounded-2xl p-6">
+													{SkillVisual &&
+														(typeof SkillVisual === "string" ? (
+															<img
+																src={SkillVisual}
+																alt=""
+																className="mb-2 h-20 w-20 object-contain"
+															/>
+														) : (
+															<SkillVisual size={60} className="mb-2" />
+														))}
+
+													<strong className="text-[20px]">{item}</strong>
+												</div>
 											</motion.div>
-										);
-									})}
-								</ul>
-							</div>
-						);
-					})}
+										</li>
+									);
+								})}
+							</ul>
+						</div>
+					))}
+
+					{/* TOP PROJECTS */}
+					<div className="pb-[80px]">
+						<h3 className="about-links mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold">
+							Recent Projects
+						</h3>
+
+						<div className="grid gap-10 md:grid-cols-3">
+							{projects.slice(0, 3, 5).map((project) => (
+								<div
+									className="project-button"
+									key={project._id || project.title}
+								>
+									<ProjectPreview
+										name={project.name}
+										summary={project.summary}
+										url={project.url}
+										image={project.image}
+										onOpen={() =>
+											navigate(
+												`/portfolio-react/projects/case-study/${encodeURIComponent(project.title)}`,
+											)
+										}
+									/>
+								</div>
+							))}
+						</div>
+					</div>
 
 					{/*EXPERIENCE LIST */}
 					{ExperienceList.map((cat, index) => {
@@ -305,6 +376,7 @@ const Home = () => {
 								placeholder="Your Name"
 								required
 								className="
+								form-focus
 									w-full
 									md:w-1/2
 									max-w-[400px]
@@ -322,6 +394,7 @@ const Home = () => {
 								placeholder="Your Email"
 								required
 								className="
+								form-focus
 									w-full
 									md:w-1/2
 									max-w-[400px]
@@ -339,6 +412,7 @@ const Home = () => {
 								placeholder="Your Message"
 								required
 								className="
+								form-focus
 									w-full
 									md:w-full
 									max-w-[400px]
