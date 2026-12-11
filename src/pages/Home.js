@@ -136,16 +136,8 @@ const Home = () => {
 							<h2 className="font-bold">Who am I?</h2>
 							<p>
 								A current student at the University of Central Florida (UCF), I
-								am learning to program while also enhancing my skills in art.
-							</p>
-
-							<p>
-								I have developed many artworks—from practice, personal pleasure,
-								to class projects-that have all helped me grow. I have been
-								producing art since my childhood, and it is a great passion of
-								mine. More recently, I have been getting into programming,
-								currently learning React to produce websites — much like this
-								one.
+								am dedicated to learning how to develop Web Applications,
+								dedicated server systems, and API integration.
 							</p>
 
 							<p>
@@ -225,10 +217,11 @@ const Home = () => {
 						);
 					})}
 
-					
 					{AboutList.map((cat, index) => (
 						<div key={cat.title || index} className="pb-[80px]">
-							<h3 className="about-links">{cat.title}</h3>
+							<h3 className="mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold">
+								{cat.title}
+							</h3>
 
 							<ul className="grid grid-cols-2 gap-6 md:grid-cols-3 ">
 								{cat.items.map((item, i) => {

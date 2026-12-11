@@ -133,7 +133,7 @@ const ProjectDetailsAdmin = () => {
 
 	if (loading) {
 		return (
-			<main className="min-h-screen p-8">
+			<main className="min-h-screen p-8 grid grid-rows-[auto_1fr_auto]">
 				<h2>Loading project...</h2>
 			</main>
 		);

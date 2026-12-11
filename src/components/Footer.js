@@ -1,10 +1,15 @@
 /** @format */
 
 import React from "react";
+import { useNavigate } from "react-router";
 
 const resources = ["React", "CSS", "VS Code", "Bootstrap", "Framer Motion"];
 
+
 const Footer = () => {
+
+	const navigate = useNavigate();
+
 	return (
 		<footer className="w-full bg-[#B5DFD1] px-6 py-6 md:px-10 text-[14px] md:text-[16px]">
 			<div
@@ -23,6 +28,7 @@ const Footer = () => {
 					<h4 className="mb-2 font-bold">Resources</h4>
 
 					<p>{resources.join(", ")}</p>
+					<a href="/credit">Additional Credits</a>
 				</div>
 
 				{/* Back to Top */}

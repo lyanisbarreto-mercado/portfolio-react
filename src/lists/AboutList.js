@@ -3,6 +3,9 @@ import CSSIcon from "../images/skills/css.png";
 import JSIcon from "../images/skills/java-script.png";
 import ReactIcon from "../images/skills/react.png";
 import GithubIcon from "../images/skills/github.webp";
+import MongoDB from "../images/skills/Evergreen_Logomark.png"
+import mySQL from "../images/skills/mysql.png";
+import Figma from "../images/skills/Figma.png";
 
 
 import { Javascript, FiletypePhp } from "react-bootstrap-icons";
@@ -18,7 +21,10 @@ const AboutList = [
             `JavaScript`,
             `React`,
             `GitHub`,
-            `PHP`
+            `PHP`,
+            `MongoDB`,
+            `mySQL`,
+            `Figma`,
         ],
         images: [
             HTMLIcon,
@@ -26,7 +32,10 @@ const AboutList = [
             Javascript,
             ReactIcon,
             GithubIcon,
-            FiletypePhp
+            FiletypePhp,
+            MongoDB,
+            mySQL,
+            Figma,
         ]
     },
     /*{

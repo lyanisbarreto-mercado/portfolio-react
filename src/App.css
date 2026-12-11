@@ -25,6 +25,10 @@ body {
 	font-style: normal;
 	margin: 0;
 }
+
+main {
+  flex: 1; /* Automatically expands to push the footer down */
+}
 /* Background color */
 
 .page {
