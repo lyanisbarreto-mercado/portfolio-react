@@ -23,30 +23,30 @@ function App() {
 			<BrowserRouter>
 				<Nav />
 				<Routes>
-					<Route path="portfolio-react/" element={<Home />} />
-					<Route path="portfolio-react/projects" element={<Projects />} />
-					<Route path="portfolio-react/contact" element={<Contact />} />
+					<Route path="/" element={<Home />} />
+					<Route path="/projects" element={<Projects />} />
+					<Route path="/contact" element={<Contact />} />
 					<Route
-						path="portfolio-react/projects/case-study/:id"
+						path="/projects/case-study/:id"
 						element={<Casestudy />}
 					/>
 
 					{/*Admin Pages*/}
-					<Route path="portfolio-react/admin" element={<ProjectAdmin />} />
+					<Route path="/admin" element={<ProjectAdmin />} />
 					<Route
-						path="portfolio-react/admin/projects/:id"
+						path="/admin/projects/:id"
 						element={<ProjectDetailsAdmin />}
 					/>
 					<Route
-						path="portfolio-react/admin/projects/new"
+						path="/admin/projects/new"
 						element={<CreateNewProject />}
 					/>
 					<Route
-						path="portfolio-react/admin/projects/:id"
+						path="/admin/projects/:id"
 						element={<ProjectDetailsAdmin />}
 					/>
 					<Route
-						path="portfolio-react/admin/projects/new"
+						path="/admin/projects/new"
 						element={<CreateNewProject />}
 					/>
 				</Routes>

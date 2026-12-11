@@ -2,7 +2,6 @@
   "name": "my-app",
   "version": "0.1.0",
   "private": false,
-  "homepage": "https://lyanisbarreto-mercado.github.io/portfolio-react",
   "dependencies": {
     "@mdxeditor/editor": "^4.6.2",
     "@testing-library/dom": "^10.4.1",

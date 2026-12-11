@@ -180,7 +180,7 @@ const ProjectDetailsAdmin = () => {
 				{/* Page Header */}
 				<header className="mb-8">
 					<Link
-						to="/portfolio-react/admin"
+						to="//admin"
 						className="mb-5 inline-block text-blue-700 hover:underline"
 					>
 						← Back to Admin Dashboard

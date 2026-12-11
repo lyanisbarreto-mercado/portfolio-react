@@ -55,7 +55,7 @@ const Nav = () => {
 			>
 				{/* Left */}
 				<Link
-					to="portfolio-react/"
+					to="/"
 					className="mr-auto flex items-center gap-3 px-3 py-1.5 hover:opacity-75 transition"
 					onClick={() => onUpdateActiveLink("home")}
 				>
@@ -83,7 +83,7 @@ const Nav = () => {
 				</button>
 				<div className="hidden md:flex md:items-center">
 					<Link
-						to="portfolio-react/projects"
+						to="/projects"
 						onClick={() => onUpdateActiveLink("projects")}
 						className={`
               ml-5 px-3 py-1.5
@@ -99,7 +99,7 @@ const Nav = () => {
 					</Link>
 
 					<Link
-						to="portfolio-react/contact"
+						to="/contact"
 						onClick={() => onUpdateActiveLink("contact")}
 						className={`
               ml-5 px-3 py-1.5
@@ -119,7 +119,7 @@ const Nav = () => {
 			{menuOpen && (
 				<div className="md:hidden bg-[#B5DFD1] rounded-b-2xl shadow-lg">
 					<Link
-						to="portfolio-react/projects"
+						to="/projects"
 						onClick={() => {
 							onUpdateActiveLink("projects");
 							setMenuOpen(false);
@@ -130,7 +130,7 @@ const Nav = () => {
 					</Link>
 
 					<Link
-						to="portfolio-react/contact"
+						to="/contact"
 						onClick={() => {
 							onUpdateActiveLink("contact");
 							setMenuOpen(false);

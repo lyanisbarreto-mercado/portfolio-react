@@ -69,7 +69,7 @@ const Projects = () => {
 							image={project.image}
 							onOpen={() =>
 								navigate(
-									`/portfolio-react/projects/case-study/${encodeURIComponent(project.title)}`,
+									`/projects/case-study/${encodeURIComponent(project.title)}`,
 								)
 							}
 						/>
