@@ -10,9 +10,13 @@ const projectRoutes = require("./routes/projectRoutes");
 const app = express();
 
 // Middleware
+const allowedOrigins = ["http://localhost:3000", process.env.CLIENT_URL].filter(
+	Boolean,
+);
+
 app.use(
 	cors({
-		origin: "http://localhost:3000",
+		origin: allowedOrigins,
 	}),
 );
 

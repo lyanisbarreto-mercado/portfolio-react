@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ProjectPreview from "../components/ProjectPreview";
 
-const API_URL = "http://localhost:5001";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
 
 const Projects = () => {
 	const navigate = useNavigate();

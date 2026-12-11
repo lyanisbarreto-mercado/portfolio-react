@@ -4,37 +4,32 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { useParams, Link } from "react-router-dom";
 
-
 import "@mdxeditor/editor/style.css";
 
-const API_URL = "http://localhost:5001";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
 
 const CreateNewProject = () => {
-	
-	const navigate = useNavigate()
-	
-
-
+	const navigate = useNavigate();
 
 	const [project, setProject] = useState({
-			title: "",
-			name: "",
-			summary: "",
-			image: "",
-			url: "",
-		})
-		const [error, setError] = useState("");
+		title: "",
+		name: "",
+		summary: "",
+		image: "",
+		url: "",
+	});
+	const [error, setError] = useState("");
 	const [creating, setCreating] = useState(false);
-	const [selectedImage, setSelectedImage] = useState(null)
-	
+	const [selectedImage, setSelectedImage] = useState(null);
+
 	const handleChange = (e) => {
 		const { name, value } = e.target;
 
 		setProject((prev) => ({
 			...prev,
 			[name]: value,
-		}))
-	}
+		}));
+	};
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
@@ -95,7 +90,6 @@ const CreateNewProject = () => {
 		}
 	};
 
-	
 	const imageUploadHandler = async (image) => {
 		const formData = new FormData();
 

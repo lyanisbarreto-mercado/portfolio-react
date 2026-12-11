@@ -5,7 +5,7 @@ import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-const API_URL = "http://localhost:5001";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
 
 const Casestudy = () => {
 	const { id } = useParams();

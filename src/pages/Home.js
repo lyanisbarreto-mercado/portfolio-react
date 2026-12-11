@@ -16,7 +16,8 @@ import Hook from "../components/Hook";
 import ProjectPreview from "../components/ProjectPreview";
 import { useNavigate } from "react-router";
 
-const API_URL = "http://localhost:5001";
+const API_URL =
+  process.env.REACT_APP_API_URL || "http://localhost:5001";
 
 const Home = () => {
 	const [result, setResult] = useState("");

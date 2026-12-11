@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 import ProjectPreview from "../ProjectPreview";
 
-const API_URL = "http://localhost:5001";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
 
 const ProjectAdmin = () => {
 	const navigate = useNavigate();
@@ -13,9 +13,6 @@ const ProjectAdmin = () => {
 	const [projects, setProjects] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
-
-
-	
 
 	// Retrieve all projects from MongoDB
 	useEffect(() => {
