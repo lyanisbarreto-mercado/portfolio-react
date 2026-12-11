@@ -78,12 +78,9 @@ const Credit = () => {
 								title="MongoDB Press Kit"
 							>
 								from MongoDB's Brand Kit
-                            </a>
-                            
-                        </li>
-                        <li>
-                            Figma from Figma
-                        </li>
+							</a>
+						</li>
+						<li>Figma from Schippers Design on Figma Community</li>
 					</ul>
 				</div>
 			</main>
