@@ -10,7 +10,7 @@ const projectRoutes = require("./routes/projectRoutes");
 const app = express();
 
 // Middleware
-const allowedOrigins = ["http://localhost:3000", process.env.CLIENT_URL].filter(
+const allowedOrigins = ["http://localhost:3000", "https://portfolio-website-oddz.onrender.com",  process.env.CLIENT_URL].filter(
 	Boolean,
 );
 
