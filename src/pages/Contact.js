@@ -121,12 +121,15 @@ const Contact = () => {
 						onSubmit={onSubmit}
 						className="flex flex-col items-center gap-4"
 					>
-						<input
-							type="text"
-							name="Name"
-							placeholder="Your Name"
-							required
-							className="
+						<div>
+							<label for="name">Your Name</label>
+							<input
+								type="text"
+								id="name"
+								name="Name"
+								placeholder="Your Name"
+								required
+								className="
 							form-focus
                 w-full
                 max-w-[400px]
@@ -136,14 +139,18 @@ const Contact = () => {
                 text-[16px]
                 outline-none
               "
-						/>
+							/>
+						</div>
 
-						<input
-							type="email"
-							name="Email"
-							placeholder="Your Email"
-							required
-							className="
+						<div>
+							<label for="email">Your email</label>
+							<input
+								type="email"
+								id="email"
+								name="Email"
+								placeholder="Your Email"
+								required
+								className="
 							form-focus
                 w-full
                 max-w-[400px]
@@ -153,36 +160,41 @@ const Contact = () => {
                 text-[16px]
                 outline-none
               "
-						/>
+							/>
+						</div>
 
-						<textarea
-							name="Message"
-							rows="6"
-							placeholder="Your Message"
-							required
-							className="
-							form-focus
-                w-full
-                max-w-[400px]
-                rounded-2xl
-                bg-white
-                p-4
-                text-[16px]
-                outline-none
-              "
-						/>
+						<div>
+							<label for="message">Leave a message</label>
+							<textarea
+								id="message"
+								name="Message"
+								rows="6"
+								placeholder="Your Message"
+								required
+								className="
+									form-focus
+									w-full
+									max-w-[400px]
+									rounded-2xl
+									bg-white
+									p-4
+									text-[16px]
+									outline-none
+								"
+							/>
+						</div>
 
 						<button
 							type="submit"
 							className="
-                rounded-2xl
-                bg-[darkseagreen]
-                px-6
-                py-2
-                text-[18px]
-                transition
-                hover:bg-[rgb(190,233,190)]
-              "
+								rounded-2xl
+								bg-[darkseagreen]
+								px-6
+								py-2
+								text-[18px]
+								transition
+								hover:bg-[rgb(190,233,190)]
+              							"
 						>
 							Submit
 						</button>

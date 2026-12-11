@@ -12,12 +12,10 @@ import SmallCloud from "../components/clouds/small_cloud.png";
 import EducationCloud from "../components/clouds/education_cloud.png";
 import Hook from "../components/Hook";
 
-
 import ProjectPreview from "../components/ProjectPreview";
 import { useNavigate } from "react-router";
 
-const API_URL =
-  process.env.REACT_APP_API_URL || "http://localhost:5001";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
 
 const Home = () => {
 	const [result, setResult] = useState("");
@@ -71,9 +69,6 @@ const Home = () => {
 		);
 	}
 
-
-	
-
 	// Web3Forms
 	const onSubmit = async (event) => {
 		event.preventDefault();
@@ -109,8 +104,6 @@ const Home = () => {
         document.getElementById(tabname).classList.add("active-des");
     }*/
 
-	
-
 	return (
 		<>
 			<title>Lyanis Barreto — Portfolio Home Page</title>
@@ -129,7 +122,7 @@ const Home = () => {
 			>
 				{/*ABOUT SECTION*/}
 
-				<section tabIndex={0} className="py-20">
+				<section className="py-20">
 					<div className="grid gap-10 lg:grid-cols-5 lg:items-center pb-[80px]">
 						<div className="lg:col-span-2 flex justify-center">
 							<img
@@ -139,10 +132,7 @@ const Home = () => {
 							/>
 						</div>
 
-						<div
-							tabIndex={0}
-							className="space-y-6 lg:col-span-3 text-[16px] md:text-[18] leading-[28px]"
-						>
+						<div className="space-y-6 lg:col-span-3 text-[16px] md:text-[18] leading-[28px]">
 							<h2 className="font-bold">Who am I?</h2>
 							<p>
 								A current student at the University of Central Florida (UCF), I
@@ -174,7 +164,7 @@ const Home = () => {
 					{EducationList.map((cat, index) => {
 						//cat means category
 						return (
-							<div key={index} tabIndex={0} className="pb-[80px]">
+							<div key={index} className="pb-[80px]">
 								<h3 className="mb-8 border-b-4 border-[#B5DFD1] pb-2 text-[26px] md:text-[34px] font-bold">
 									{cat.title}
 								</h3>
@@ -189,10 +179,7 @@ const Home = () => {
 												ease: "easeInOut",
 											}}
 										>
-											<div
-												tabIndex={0}
-												className="relative mx-auto w-full max-w-[1200px] "
-											>
+											<div className="relative mx-auto w-full max-w-[1200px] ">
 												<img
 													src={EducationCloud}
 													alt=""
@@ -238,6 +225,7 @@ const Home = () => {
 						);
 					})}
 
+					
 					{AboutList.map((cat, index) => (
 						<div key={cat.title || index} className="pb-[80px]">
 							<h3 className="about-links">{cat.title}</h3>
@@ -247,7 +235,7 @@ const Home = () => {
 									const SkillVisual = cat.images?.[i];
 
 									return (
-										<li key={`${cat.title}-${item}`} tabIndex={0}>
+										<li key={`${cat.title}-${item}`}>
 											<motion.div
 												whileHover={{ scale: 1.05 }}
 												className="rounded-2xl"
@@ -321,7 +309,6 @@ const Home = () => {
 											}}
 										>
 											<div
-												tabIndex={0}
 												key={i}
 												className="mb-6 rounded-3xl bg-[#fcfffd] p-6 mb-4 shadow-md"
 											>
@@ -371,61 +358,80 @@ const Home = () => {
 							onSubmit={onSubmit}
 							className="flex flex-col items-center gap-4 md:flex-row md:flex-wrap md:items-center justify-center"
 						>
-							<input
-								type="text"
-								name="Name"
-								placeholder="Your Name"
-								required
-								className="
-								form-focus
-									w-full
+							{" "}
+							<div
+								className="flex flex-col w-full
 									md:w-1/2
-									max-w-[400px]
+									max-w-[400px]"
+							>
+								<label className="text-[20px]" for="name">
+									Your Name
+								</label>
+								<input
+									type="text"
+									id="name"
+									name="name"
+									placeholder="Your Name"
+									required
+									className="
+								form-focus
+									rounded-2xl
+									bg-white
+									p-4
+									text-[16px]
+								"
+								/>
+							</div>
+							<div
+								className=" flex flex-col w-full
+									md:w-1/2
+									max-w-[400px]"
+							>
+								<label for="email" className="text-[20px]">
+									Your Email
+								</label>
+								<input
+									type="email"
+									id="email"
+									name="email"
+									placeholder="Your Email"
+									required
+									className="
+								form-focus
 									rounded-2xl
 									bg-white
 									p-4
 									text-[16px]
 									outline-none
 								"
-							/>
-
-							<input
-								type="email"
-								name="Email"
-								placeholder="Your Email"
-								required
-								className="
-								form-focus
-									w-full
-									md:w-1/2
-									max-w-[400px]
-									rounded-2xl
-									bg-white
-									p-4
-									text-[16px]
-									outline-none
-								"
-							/>
-
-							<textarea
-								name="Message"
-								rows="6"
-								placeholder="Your Message"
-								required
-								className="
-								form-focus
-									w-full
+								/>
+							</div>
+							<div
+								className="flex flex-col w-full
 									md:w-full
 									max-w-[400px]
-									md:max-w-[1000px]
+									md:max-w-[1000px]"
+							>
+								<label for="message" className="text-[20px]">
+									Leave a Message
+								</label>
+								<textarea
+									id="message"
+									name="message"
+									rows="6"
+									placeholder="Your Message"
+									required
+									className="
+								form-focus
+									
 									rounded-2xl
 									bg-white
 									p-4
 									text-[16px]
 									outline-none
 								"
-							/>
-
+								/>
+							</div>
 							<button
 								type="submit"
 								className="
